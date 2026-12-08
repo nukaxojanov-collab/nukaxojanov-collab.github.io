@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каска: демонстрационная 3D-модель</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14161a; color: #e8eaee; font: 14px/1.4 Arial, Helvetica, sans-serif; overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+  #panel { position: fixed; left: 16px; top: 16px; width: 280px; max-height: calc(100vh - 80px); overflow-y: auto; box-sizing: border-box; background: rgba(20,22,26,.88); border: 1px solid #343842; border-radius: 10px; padding: 14px; }
+  #panel h1 { font-size: 16px; margin: 0 0 4px; }
+  #panel .sub { color: #98a0ad; font-size: 12px; margin-bottom: 12px; }
+  .row { margin: 10px 0; }
+  .row > label { display: block; color: #98a0ad; font-size: 12px; margin-bottom: 5px; }
+  .sw { display: inline-block; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #343842; margin-right: 6px; cursor: pointer; vertical-align: middle; }
+  .sw.on { border-color: #fff; }
+  button { background: #2a2e37; color: #e8eaee; border: 1px solid #454b57; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px; margin: 0 4px 4px 0; }
+  button.on { background: #e8601c; border-color: #e8601c; color: #fff; }
+  button:hover { border-color: #8a93a3; }
+  .pin { position: fixed; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: #e8601c; color: #fff; font-weight: bold; text-align: center; line-height: 24px; cursor: pointer; box-shadow: 0 0 0 3px rgba(232,96,28,.3); user-select: none; }
+  .pin.hidden { display: none; }
+  .pin.user { background: #1c8fe8; box-shadow: 0 0 0 3px rgba(28,143,232,.3); }
+  #note { position: fixed; right: 16px; top: 16px; width: 300px; background: rgba(20,22,26,.92); border: 1px solid #343842; border-radius: 10px; padding: 12px; display: none; }
+  #note b { display: block; margin-bottom: 4px; }
+  #note textarea { width: 100%; box-sizing: border-box; height: 70px; background: #0e1013; color: #e8eaee; border: 1px solid #343842; border-radius: 6px; padding: 6px; font: inherit; }
+  #foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 16px; background: rgba(20,22,26,.92); color: #c9ced6; font-size: 12px; z-index: 5; }
+  #menuBtn { display: none; position: fixed; left: 10px; top: 10px; z-index: 6; }
+  #gal { position: fixed; right: 16px; bottom: 56px; z-index: 6; }
+  #gal a { color: #e8eaee; background: #2a2e37; border: 1px solid #454b57; border-radius: 6px; padding: 6px 10px; text-decoration: none; font-size: 13px; }
+  @media (max-width: 700px) {
+    #menuBtn { display: block; }
+    #panel { left: 8px; top: 52px; right: 8px; width: auto; max-height: 55vh; display: none; }
+    #panel.open { display: block; }
+    #note { left: 8px; right: 8px; top: auto; bottom: 90px; width: auto; }
+    .pin { width: 30px; height: 30px; margin: -15px 0 0 -15px; line-height: 30px; font-size: 15px; }
+    button { padding: 9px 12px; font-size: 14px; }
+    #foot { font-size: 11px; line-height: 1.3; padding: 6px 10px; }
+    #gal { bottom: 74px; right: 8px; }
+  }
+  #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #98a0ad; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="status">Загрузка модели...</div>
+
+<button id="menuBtn">Меню</button>
+<div id="gal"><a href="gallery.html">Галерея</a></div>
+<div id="panel">
+  <h1>Каска: демонстрационная модель</h1>
+  <div class="sub">Мышь или палец: вращение; колесо или щипок: масштаб; правая кнопка или два пальца: сдвиг.</div>
+  <div class="row"><label>Цвет скорлупы</label><span id="swatches"></span></div>
+  <div class="row"><label>Отображение</label>
+    <button id="bWire">Сетка (wireframe)</button>
+    <button id="bMan" class="on">Манекен</button>
+    <button id="bPins" class="on">Комментарии</button>
+  </div>
+  <div class="row"><label>Быстрые ракурсы</label>
+    <button data-cam="front">Спереди</button><button data-cam="side">Сбоку</button><button data-cam="back">Сзади</button><button data-cam="top">Сверху</button><button data-cam="hero">3/4</button>
+  </div>
+  <div class="row"><label>Замечания</label>
+    <button id="bAdd">Добавить замечание (клик по модели)</button>
+    <button id="bExport">Сохранить в файл</button>
+    <button id="bClear">Очистить мои</button>
+  </div>
+</div>
+<div id="note"><b id="nTitle"></b><textarea id="nText"></textarea><div style="margin-top:6px"><button id="nSave">Сохранить</button><button id="nClose">Закрыть</button><button id="nDel">Удалить</button></div></div>
+<div id="foot"><b>Демонстрационная 3D-модель (собственная работа). Не сертифицированное изделие, без заявлений о защитных свойствах. Не коммерческий заказ.</b> Замечания хранятся только в вашем браузере (localStorage) и выгружаются в JSON.</div>
+
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const app = document.getElementById('app');
+const panelEl = document.getElementById('panel');
+document.getElementById('menuBtn').onclick = () => panelEl.classList.toggle('open');
+if (innerWidth <= 700) { document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => panelEl.classList.remove('open'))); }
+window.__errors = []; addEventListener('error', e => window.__errors.push(String(e.message)));
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.85;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x272a31);
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const key = new THREE.DirectionalLight(0xfff2e0, 1.6); key.position.set(-1.5, 2.2, 2); scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 1.2); rim.position.set(2, 1.2, -2); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1.2, 64), new THREE.MeshStandardMaterial({ color: 0x31353d, roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.292; scene.add(floor);
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.02, 20);
+const CAMS = {
+  front: [0, 0.10, 0.95], side: [0.95, 0.10, 0], back: [0, 0.10, -0.95], top: [0.001, 1.0, 0.12], hero: [-0.62, 0.22, 0.95]
+};
+function goCam(n) { const p = CAMS[n].map(c => c * (innerWidth < innerHeight ? 1.45 : 1)); camera.position.set(...p); controls.target.set(0, 0.02, 0); controls.update(); }
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 0.25; controls.maxDistance = 3;
+goCam('hero');
+
+const COLORS = [['Оранжевый', 0xe0560f], ['Жёлтый', 0xf2c200], ['Белый', 0xe6e8ea], ['Синий', 0x1f5fc4]];
+let shellMats = [], manq = [], model = null;
+const sw = document.getElementById('swatches');
+COLORS.forEach(([name, hex], i) => {
+  const s = document.createElement('span'); s.className = 'sw' + (i === 0 ? ' on' : ''); s.title = name;
+  s.style.background = '#' + new THREE.Color(hex).convertLinearToSRGB().getHexString();
+  s.onclick = () => { sw.querySelectorAll('.sw').forEach(x => x.classList.remove('on')); s.classList.add('on'); shellMats.forEach(m => m.color.setHex(hex)); };
+  sw.appendChild(s);
+});
+// pin positions are in glTF space (x, z, -y of Blender), metres
+const HOTSPOTS = [
+  ['Храповик оголовья (ratchet)', [0, 0.04, -0.145], 'Диск регулировки обхвата головы, сзади оголовья.'],
+  ['Подбородочная пряжка', [0, -0.1625, 0.0835], 'Быстросъёмная пряжка и регуляторы длины ремня.'],
+  ['Крепление ремня на скорлупе', [0.115, 0.015, 0.07], 'Пластиковый анкер с заклёпками; ремень проходит в прорезь.'],
+  ['Слот для аксессуаров', [0.11, 0.065, 0.046], 'Посадочный слот под щиток или наушники (геометрия-заглушка).'],
+  ['Вентиляция', [-0.058, 0.14, 0.0], 'Верхние вентиляционные прорези.'],
+  ['Маркировка', [0, 0.118, -0.133], 'Нейтральная табличка с собственным обозначением модели.'],
+];
+const pinsBox = document.body;
+let pins = [];
+function mkPin(label, pos, text, user) {
+  const el = document.createElement('div'); el.className = 'pin' + (user ? ' user' : ''); el.textContent = pins.length + 1;
+  el.onclick = (e) => { e.stopPropagation(); openNote(p); };
+  pinsBox.appendChild(el);
+  const p = { label, pos: new THREE.Vector3(...pos), text, user, el };
+  pins.push(p); return p;
+}
+HOTSPOTS.forEach(h => mkPin(h[0], h[1], h[2], false));
+function saveUser() { localStorage.setItem('helmet_notes', JSON.stringify(pins.filter(p => p.user).map(p => ({ label: p.label, pos: p.pos.toArray(), text: p.text })))); }
+try { (JSON.parse(localStorage.getItem('helmet_notes') || '[]')).forEach(n => mkPin(n.label, n.pos, n.text, true)); } catch (e) {}
+
+const note = document.getElementById('note'), nTitle = document.getElementById('nTitle'), nText = document.getElementById('nText');
+let cur = null;
+function openNote(p) { cur = p; nTitle.textContent = p.label; nText.value = p.text; note.style.display = 'block'; }
+document.getElementById('nClose').onclick = () => { note.style.display = 'none'; };
+document.getElementById('nSave').onclick = () => { if (cur) { cur.text = nText.value; if (cur.user) saveUser(); } note.style.display = 'none'; };
+document.getElementById('nDel').onclick = () => { if (cur && cur.user) { cur.el.remove(); pins = pins.filter(x => x !== cur); saveUser(); } note.style.display = 'none'; };
+
+let addMode = false;
+const bAdd = document.getElementById('bAdd');
+bAdd.onclick = () => { addMode = !addMode; bAdd.classList.toggle('on', addMode); renderer.domElement.style.cursor = addMode ? 'crosshair' : ''; };
+const ray = new THREE.Raycaster();
+renderer.domElement.addEventListener('click', (e) => {
+  if (!addMode || !model) return;
+  ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
+  const hit = ray.intersectObject(model, true)[0]; if (!hit) return;
+  const p = mkPin('Моё замечание ' + (pins.filter(q => q.user).length + 1), hit.point.toArray(), '', true);
+  saveUser(); openNote(p); addMode = false; bAdd.classList.remove('on'); renderer.domElement.style.cursor = '';
+});
+document.getElementById('bExport').onclick = () => {
+  const data = JSON.stringify(pins.map(p => ({ label: p.label, pos: p.pos.toArray(), text: p.text, user: p.user })), null, 2);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = 'helmet_review_notes.json'; a.click();
+};
+document.getElementById('bClear').onclick = () => { pins.filter(p => p.user).forEach(p => p.el.remove()); pins = pins.filter(p => !p.user); saveUser(); };
+document.getElementById('bWire').onclick = (e) => { const on = e.target.classList.toggle('on'); model && model.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => m.wireframe = on); }); };
+document.getElementById('bMan').onclick = (e) => { const on = e.target.classList.toggle('on'); manq.forEach(o => o.visible = on); };
+document.getElementById('bPins').onclick = (e) => { const on = e.target.classList.toggle('on'); pins.forEach(p => p.el.classList.toggle('hidden', !on)); window.__pinsOn = on; };
+window.__pinsOn = true;
+document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => goCam(b.dataset.cam));
+
+new GLTFLoader().load('helmet.glb', (g) => {
+  model = g.scene; scene.add(model);
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    const ms = [].concat(o.material);
+    ms.forEach(m => { if (m.name.startsWith('ABS_shell')) { shellMats.push(m); m.color.setHex(COLORS[0][1]); } });
+    if (/Mannequin|Stand/.test(o.name) || ms.some(m => /Mannequin/.test(m.name))) manq.push(o);
+  });
+  document.getElementById('status').remove();
+  const q = new URLSearchParams(location.search);
+  if (q.get('color')) sw.children[+q.get('color')].click();
+  if (q.get('cam')) goCam(q.get('cam'));
+  if (q.get('wire')) document.getElementById('bWire').click();
+  window.__ready = true;
+}, undefined, (err) => { document.getElementById('status').textContent = 'Не удалось загрузить helmet.glb: ' + err; });
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+const v = new THREE.Vector3(); let frame = 0; const dir = new THREE.Vector3();
+function loop() {
+  controls.update(); renderer.render(scene, camera);
+  pins.forEach(p => {
+    v.copy(p.pos).project(camera);
+    if (model && (p.occ === undefined || frame % 8 === 0)) {
+      dir.copy(p.pos).sub(camera.position); const dist = dir.length(); dir.normalize();
+      ray.set(camera.position, dir); ray.far = dist - 0.03;
+      p.occ = ray.intersectObject(model, true).length > 0; ray.far = Infinity;
+    }
+    const vis = window.__pinsOn && !p.occ && v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05;
+    p.el.style.display = vis ? 'block' : 'none';
+    p.el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; p.el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
+  });
+  frame++; requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

@@ -2,76 +2,148 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Нурмухаммед — сайты и лендинги</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3f5f2;--surface:#fff;--fg:#16201b;--muted:#56645c;--line:#d6ddd7;--accent:#1f7a55;--accent-ink:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#101613;--surface:#17201b;--fg:#e7eee9;--muted:#9db0a5;--line:#2a3630;--accent:#5cc897;--accent-ink:#0c1310}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Onest,"Segoe UI",system-ui,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:48px 16px 64px;display:grid;gap:40px}
-h1{font:700 clamp(28px,5vw,46px)/1.1 Unbounded,system-ui,sans-serif;margin:0}
-h2{font:500 21px/1.25 Unbounded,system-ui,sans-serif;margin:0}
-.lead{color:var(--muted);font-size:18px;max-width:64ch;margin:14px 0 0}
-.skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
-.skills li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--surface)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.info{padding:18px 20px 20px;display:grid;gap:10px;align-content:start}
-.tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.info p{margin:0;color:var(--muted);font-size:15px}
-.open{justify-self:start;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:9px 18px;border-radius:10px}
-.note{border-top:1px solid var(--line);padding-top:22px;color:var(--muted);max-width:64ch}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUKA Visual Studio — 3D, CGI и рекламные ролики</title>
+<meta name="description" content="NUKA Visual Studio: предметная 3D-визуализация, CGI, анимация и рекламные ролики. Концепт-работы студии и интерактивные 3D-модели.">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="stylesheet" href="assets/fonts/unbounded.css">
+<link rel="stylesheet" href="assets/fonts/manrope.css">
+<link rel="stylesheet" href="assets/fonts/jetbrainsmono.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-cyrillic-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/studio.css">
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>Нурмухаммед — сайты и лендинги для небольшого бизнеса</h1>
-    <p class="lead">Ниже учебные работы. Компании вымышленные, адреса и телефоны — заглушки. Коммерческих проектов у меня пока нет: эти демо показывают, как я собираю сайт — структура, мобильная версия, формы, детали.</p>
-    <ul class="skills">
-      <li>Лендинги и сайты-визитки (HTML/CSS/JS)</li>
-      <li>Макеты в Figma</li>
-      <li>Правки готовых сайтов</li>
-      <li>Мобильная версия</li>
-      <li>Формы заявок в Telegram</li>
-    </ul>
+<a class="skip" href="#work">К работам</a>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="NUKA Visual Studio">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".55" stop-color="#8d9196"/><stop offset="1" stop-color="#d9dadd"/></linearGradient></defs><path d="M6 34V6h6.5l15 19.5V6H34v28h-6.5l-15-19.5V34z" fill="url(#ag)"/><path d="M27.5 6H34v6.5z" fill="#c8a45c"/></svg>
+    <span>NUKA<small>Visual Studio</small></span>
+  </a>
+  <nav aria-label="Разделы">
+    <a href="#work">Ролики</a>
+    <a href="#model">3D-модели</a>
+    <a href="#services">Услуги</a>
+    <a href="#sites">Сайты</a>
+  </nav>
+  <a class="cta" href="https://t.me/nukash2010" rel="noopener">Написать</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">3D · CGI · Animation · Motion</p>
+    <h1><span>Предмет,</span><span>которого ещё</span><span class="metal">нет на съёмке</span></h1>
+    <p class="lead">Рекламные ролики и визуализации продуктов, собранные в 3D: без павильона, камеры и образца на руках. Ниже — собственные концепты студии.</p>
+    <div class="actions">
+      <a class="btn gold" href="#work">Смотреть ролики</a>
+      <a class="btn line" href="#model">Покрутить модель</a>
+    </div>
+  </div>
+  <div class="hero-reel" aria-label="Фрагмент ролика студии">
+    <video id="heroClip" muted loop playsinline preload="none" poster="assets/video/marketplace.webp" data-src="assets/video/hero.mp4"></video>
+    <p class="tag">Concept project by NUKA Visual Studio — Marketplace Commercial</p>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <header class="head">
+    <p class="num">01</p>
+    <h2>Рекламные ролики</h2>
+    <p>Вымышленные бренды, придуманные студией. Это не заказы клиентов.</p>
   </header>
+  <div class="reels">
+    <figure class="reel" data-video="assets/video/eclipse.mp4">
+      <button type="button" aria-label="Смотреть ролик ECLIPSE"><img src="assets/video/eclipse.webp" alt="Кадр из ролика: флакон парфюма ECLIPSE" loading="lazy" width="720" height="1280"><i></i></button>
+      <figcaption><b>ECLIPSE</b><span>Парфюм · 16 с · концепт</span></figcaption>
+    </figure>
+    <figure class="reel" data-video="assets/video/vyro.mp4">
+      <button type="button" aria-label="Смотреть ролик VYRO"><img src="assets/video/vyro.webp" alt="Кадр из ролика: наушники VYRO" loading="lazy" width="720" height="1280"><i></i></button>
+      <figcaption><b>VYRO</b><span>Беспроводные наушники · 28 с · концепт</span></figcaption>
+    </figure>
+    <figure class="reel" data-video="assets/video/orvik.mp4">
+      <button type="button" aria-label="Смотреть ролик ORVIK ONE"><img src="assets/video/orvik.webp" alt="Кадр из ролика: умные часы ORVIK ONE" loading="lazy" width="720" height="1280"><i></i></button>
+      <figcaption><b>ORVIK ONE</b><span>Умные часы · 30 с · концепт</span></figcaption>
+    </figure>
+  </div>
+  <figure class="wide" data-video="assets/video/marketplace.mp4">
+    <button type="button" aria-label="Смотреть ролик для маркетплейсов"><img src="assets/video/marketplace.webp" alt="Кадр из концепт-ролика о товарах для маркетплейсов" loading="lazy" width="1280" height="720"><i></i></button>
+    <figcaption><b>Marketplace Commercial</b><span>Concept project by NUKA Visual Studio — Marketplace Commercial · 58 с · горизонтальный</span></figcaption>
+  </figure>
+</section>
 
-  <section class="grid" aria-label="Работы">
-    <article class="card">
-      <img src="barbershop/img/v3/hero.jpg" alt="Демо-сайт барбершопа: кресло под софитом" loading="lazy">
-      <div class="info">
-        <span class="tag">Учебный демо-сайт</span>
-        <h2>Барбершоп «Острие»</h2>
-        <p>Услуги и цены вкладками, мастера, онлайн-запись с выбором мастера и времени, галерея.</p>
-        <a class="open" href="barbershop/">Открыть</a>
-      </div>
-    </article>
-    <article class="card">
-      <img src="cafe/img/v3/hero.jpg" alt="Демо-сайт кофейни" loading="lazy">
-      <div class="info">
-        <span class="tag">Учебный демо-сайт</span>
-        <h2>Кофейня «Зерно»</h2>
-        <p>Меню вкладками с корзиной навынос, бронь стола, часы работы со статусом «открыто/закрыто».</p>
-        <a class="open" href="cafe/">Открыть</a>
-      </div>
-    </article>
-    <article class="card">
-      <img src="webinar/first-screen.png" alt="Концепт первого экрана лендинга автовебинара" loading="lazy">
-      <div class="info">
-        <span class="tag">Концепт первого экрана</span>
-        <h2>Лендинг автовебинара</h2>
-        <p>Первый экран для онлайн-школы декора праздников: оффер, факты о вебинаре, кнопка регистрации.</p>
-        <a class="open" href="webinar/">Открыть</a>
-      </div>
-    </article>
-  </section>
+<section class="section dark" id="model">
+  <header class="head">
+    <p class="num">02</p>
+    <h2>Модель в руках</h2>
+    <p>Вращайте мышью или пальцем, приближайте колесом или щипком. Модель загружается только по вашей кнопке.</p>
+  </header>
+  <div class="viewer">
+    <div class="stage" id="stage">
+      <img id="stagePoster" src="helmet-demo/renders/hero.jpg" alt="Рендер демонстрационной модели защитной каски" loading="lazy">
+      <button type="button" class="btn gold" id="load3d">Открыть в 3D</button>
+      <p class="stage-msg" id="stageMsg" role="status"></p>
+    </div>
+    <aside class="info">
+      <h3>Защитная каска</h3>
+      <p>Собственная демонстрационная модель: корпус, козырёк, оголовье, маркировка. Не сертифицированное изделие.</p>
+      <dl><div><dt>Формат</dt><dd>GLB, 3 МБ</dd></div><div><dt>Свет</dt><dd>студийный, PBR</dd></div></dl>
+      <button type="button" class="btn line" id="reset3d" disabled>Сбросить камеру</button>
+      <a class="more" href="helmet-demo/">Разбор модели с замечаниями</a>
+    </aside>
+  </div>
+</section>
 
-  <p class="note">Работаю удалённо из Ташкента. Пишите в Telegram — обсудим задачу, сроки и стоимость.</p>
+<section class="section" id="services">
+  <header class="head">
+    <p class="num">03</p>
+    <h2>Что делаем</h2>
+    <p>Объём и стоимость обсуждаются под задачу.</p>
+  </header>
+  <ul class="services">
+    <li><b>Продуктовая CGI-визуализация</b><span>Предмет по чертежам, фото или описанию: ракурсы, материалы, свет.</span></li>
+    <li><b>Рекламные ролики</b><span>Вертикальные и горизонтальные: сценарий, анимация, монтаж, звук.</span></li>
+    <li><b>Интерактивные 3D-модели</b><span>Модель, которую покупатель вращает прямо на сайте.</span></li>
+    <li><b>Сайты для проектов</b><span>Лендинги и витрины, в которые встроены ролики и 3D.</span></li>
+  </ul>
+  <ol class="steps">
+    <li><b>Бриф</b>Что за предмет, где будет показан, какие есть материалы.</li>
+    <li><b>Кадры</b>Раскадровка и пробные рендеры до полной сборки.</li>
+    <li><b>Сборка</b>Анимация, свет, монтаж и правки по согласованным кадрам.</li>
+    <li><b>Передача</b>Файлы нужных форматов и размеров.</li>
+  </ol>
+</section>
+
+<section class="section" id="sites">
+  <header class="head">
+    <p class="num">04</p>
+    <h2>Другие наши сайты</h2>
+    <p>Учебные демо: компании вымышленные, адреса и телефоны — заглушки.</p>
+  </header>
+  <div class="sites">
+    <a href="barbershop/"><img src="barbershop/img/v3/chair-700.webp" alt="" loading="lazy"><b>Барбершоп «Острие»</b><span>Цены, мастера, онлайн-запись</span></a>
+    <a href="cafe/"><img src="cafe/img/v3/beans-700.webp" alt="" loading="lazy"><b>Кофейня «Зерно»</b><span>Меню с корзиной, бронь стола</span></a>
+    <a href="webinar/"><img src="webinar/first-screen.png" alt="" loading="lazy"><b>Лендинг вебинара</b><span>Концепт первого экрана</span></a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Есть предмет,<br>который нужно показать?</h2>
+  <div class="actions">
+    <a class="btn gold" href="https://t.me/nukash2010" rel="noopener">Telegram: @nukash2010</a>
+    <a class="btn line" href="https://www.youtube.com/@nukaxojanov" rel="noopener">YouTube</a>
+  </div>
+</section>
 </main>
+
+<footer class="foot"><span>NUKA Visual Studio</span><span>Все бренды в роликах вымышленные</span></footer>
+
+<dialog class="player" id="player" aria-label="Видео">
+  <button type="button" id="playerClose" aria-label="Закрыть">×</button>
+  <video id="playerVideo" controls playsinline preload="none"></video>
+</dialog>
+
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/jsm/"}}</script>
+<script src="assets/studio.js" defer></script>
 </body>
 </html>

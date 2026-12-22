@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>«Острие» — мужская парикмахерская (демо)</title>
 <meta name="description" content="Демонстрационный сайт мужской парикмахерской: услуги, цены, мастера, галерея и онлайн-запись.">
-<meta name="theme-color" content="#14171a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#efe9de">
+<link rel="stylesheet" href="../assets/fonts/playfairdisplay.css">
+<link rel="stylesheet" href="../assets/fonts/commissioner.css">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/playfairdisplay-cyrillic-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/commissioner-cyrillic-normal.woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="img/v3/hero-1400.webp 1400w, img/v3/hero-2400.webp 2400w" imagesizes="100vw" media="(min-width:761px)">
 <link rel="preload" as="image" type="image/webp" href="img/v3/hero-m-720.webp" media="(max-width:760px)">
 <style>
@@ -236,6 +237,67 @@ details p{padding:0 0 18px;color:var(--muted);max-width:40em}
   .plist li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
   .plist .t{grid-row:auto;grid-column:1}
   .plist .p{grid-row:1;grid-column:2;font-size:26px}
+}
+
+/* ===== 2026-12 redesign: light editorial "journal" — bone paper, ink, oxblood leather, brass ===== */
+:root{--bone:#efe9de;--paper:#f8f4ec;--ink:#201a17;--muted:#655d55;--line:#d8cdbb;--brass:#9a7a45;--r:2px;
+  --display:"Playfair Display",Georgia,serif;--body:"Commissioner",system-ui,sans-serif}
+h1,h2,h3{font-weight:500;letter-spacing:-.015em}
+.wrap{max-width:1320px}
+body{counter-reset:sec}
+.sec-head h2::before{counter-increment:sec;content:"№ " counter(sec,decimal-leading-zero);display:block;font:600 13px/1 var(--body);letter-spacing:.24em;color:var(--brass);margin-bottom:14px}
+.sec-head{border-top:1px solid currentColor;padding-top:26px;box-shadow:inset 0 4px 0 -3px currentColor}
+.btn{border-radius:2px;letter-spacing:.02em}
+.top{color:var(--ink);background:var(--bone);border-bottom:1px solid var(--line)}
+.top.solid{background:rgba(239,233,222,.96)}
+.brand{font-style:italic;font-weight:600}
+
+.hero{background:var(--bone);color:var(--ink);margin-top:0;min-height:min(calc(100svh - 102px),860px);align-items:stretch}
+.hero picture{left:auto;right:var(--gut);top:24px;bottom:24px;width:46%;height:auto}
+.hero img.bg{object-position:60% 50%}
+.hero picture img.bg{position:absolute;inset:0;border:1px solid var(--ink);padding:8px;background:var(--paper)}
+.hero::after{content:none}
+.hero .wrap{display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(40px,7vh,90px)}
+.hero .copy{width:50%}
+.hero h1{font-size:clamp(52px,6.2vw,104px);line-height:.98;max-width:7em}
+.hero h1::after{content:"";display:block;width:96px;height:3px;background:var(--oxblood);margin-top:26px}
+.hero .sub{color:var(--muted)}
+.hero .facts{width:50%;border-color:var(--ink);color:var(--muted);grid-template-columns:1fr;gap:10px;margin-top:40px}
+.hero .facts li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.hero .facts b{color:var(--ink)}
+
+.cards{gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.card{background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;transition:background-color .25s}
+.card:hover{background:var(--paper)}
+.card.feature{background:var(--oxblood);color:#f6efe6}
+.card.feature:hover{background:var(--oxblood-hi)}
+.card.feature p,.card.feature .time{color:#e6cfc5}
+.card.feature .meta{border-color:rgba(246,239,230,.3)}
+.card .price{font-style:italic}
+
+.about-photo,.pole-panel,.master,form.book,.summary,.grid button{border-radius:2px}
+.about-photo{border:1px solid var(--ink);padding:8px;background:var(--paper)}
+.tabs button{border-radius:2px}
+.plist{border:1px solid var(--ink);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--line);background:var(--paper);padding:10px clamp(18px,3vw,40px)}
+.plist li:last-child{border-bottom:0}
+.mono{background:var(--paper);color:var(--oxblood);border-bottom:1px solid var(--line);font-style:italic}
+
+.gallery{background:var(--paper);color:var(--ink)}
+.gallery .lead{color:var(--muted)}
+.grid{gap:14px}
+.grid button{border:1px solid var(--ink);padding:5px;background:var(--bone)}
+.grid figcaption{bottom:12px;left:16px}
+
+.booking{background:#3b1514}
+.booking .lead{color:#dcc3bb}
+.summary{background:#2a0f0e}
+
+@media (max-width:760px){
+  .hero{display:block;min-height:0}
+  .hero picture{position:relative;display:block;right:auto;top:auto;bottom:auto;width:auto;height:58svh;margin:12px var(--gut) 0}
+  .hero .wrap{padding-top:28px}
+  .hero .copy,.hero .facts{width:100%}
+  .hero .facts li{flex-direction:column;gap:2px}
 }
 </style>
 </head>
@@ -577,7 +639,7 @@ nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove
 
 // the 3D pole loads only when its panel gets close, so it never slows the first screen
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
-  import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js").then(initPole).catch(()=>{$("poleCap").textContent="3D-модель не загрузилась: нет соединения с сетью.";});
+  import("../assets/vendor/three/three.module.js").then(initPole).catch(()=>{$("poleCap").textContent="3D-модель не загрузилась: нет соединения с сетью.";});
 },{rootMargin:"300px"}).observe($("poleStage"));
 function initPole(THREE){
   const stage=$("poleStage"),canvas=$("pole");let renderer;

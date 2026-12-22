@@ -32,7 +32,7 @@ h1,h2,h3{font-family:var(--d);font-weight:500;letter-spacing:-.02em;line-height:
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 68px);padding:clamp(32px,6vh,80px) var(--gut);
   background:radial-gradient(70% 90% at 82% 40%,#1c1f23 0,transparent 70%)}
 .kicker{font:400 13px/1 var(--m);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
-.hero h1{font-size:clamp(38px,6vw,92px);font-weight:600;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,4.6vw,76px);font-weight:600;text-transform:uppercase}
 .hero h1 span{display:block}
 .metal{background:linear-gradient(100deg,#fff 0,#7d8288 40%,#f1f2f4 62%,#8b8f95 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{max-width:34em;color:var(--muted);margin:28px 0 34px}
@@ -121,7 +121,7 @@ figcaption span{font:400 12px/1.5 var(--m);color:var(--muted)}
 @media (max-width:640px){
   .top nav{display:none}
   .top{gap:12px}
-  .hero h1{font-size:clamp(32px,10.4vw,56px)}
+  .hero h1{font-size:clamp(28px,8vw,56px)}
   .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) 8px}
   .reel{flex:0 0 74%;scroll-snap-align:center}
   .reel:nth-child(2){transform:none}
